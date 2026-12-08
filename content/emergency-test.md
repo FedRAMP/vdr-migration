@@ -2,11 +2,9 @@
 
 FedRAMP announced that VDR/VER Migration Progress Reports will be collected via the FY27 Q1 Security Inbox Emergency Test in [Public Notice NTC-0017](https://www.fedramp.gov/notices/0017). This page contains information about what to expect for this Emergency Test.
 
-!!! info "Last Updated: Tuesday, November 10, 2026 (2026-11-10)"
+!!! info "Last Updated: Tuesday, December 8, 2026 (2026-12-08)"
 
-!!! warning "These details are subject to change up until the day of the Emergency Test!"
-
-    FedRAMP will avoid any unnecessary changes to these requirements, but may be directed to collect additional information or find problems that require changes to the collection requirements. Please monitor the [changelog](changelog.md) for this site.
+    The Emergency Test was sent to all providers! See [FedRAMP Public Notice NTC-0022](https://www.fedramp.gov/notices/0022/) for additional information.
 
 ---
 
@@ -16,8 +14,8 @@ The goal is to allow nearly two weeks for providers to receive the final data ca
 
 | Likely Date | Action |
 | -- | -- |
-| Between **2026-12-01** and **2026-12-10** | FedRAMP will send the Emergency Test requesting a VDR/VER Migration Progress Report. Current target is **2026-12-03.** |
-| **2026-12-17** at 2pm Eastern | Anticipated deadline for all providers to respond to the Emergency Test. |
+| **2026-12-03** | FedRAMP sent the Emergency Test requesting a VDR/VER Migration Progress Report.  |
+| **2026-12-17** at 2pm Eastern |Deadline for all providers to respond to the Emergency Test. |
 
 ## Expected Actions
 
