@@ -5,6 +5,7 @@
     - Last Update: Fri Dec 18 15:00:00 EST 2026
     - **544** cloud service offerings were notified to report progress.
     - **468** cloud service offerings have reported at this time.
+    - **76** cloud service offerings have not responded in a timely manner. 😭
 
 
 | Status | Explanation | # of Cloud Services Reporting | Overall % of Cloud Services Reporting |
@@ -13,7 +14,7 @@
 | Partial Migration - Low Risk | Full migration planned before February 3, 2027. | ### | ##% |
 | Partial Migration - Med Risk | Full migration planned after February 3, 2027 but before March 7, 2027. | ### | ##% |
 | Partial Migration - High Risk | Full migration is not planned by March 7, 2027. | ## | ##% |
-| Unknown / No Response / Bad Data | FedRAMP is unable to make a determination based on information provided. | ## | ##% |
+| Bad Data | FedRAMP is unable to make a determination based on information provided. | ## | ##% |
 
 !!! warning "Administrative action from FedRAMP will begin the first week of January."
 
