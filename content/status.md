@@ -1,13 +1,15 @@
 # Reporting Status
 
-!!! tip "Reporting status is not updated automatically, this is a point in time snapshot!"
+!!! info "Reporting status is not updated automatically, this is a point in time snapshot!"
 
-    Last Update: Fri Dec 18 15:00:00 EST 2026
+    - Last Update: Fri Dec 18 15:00:00 EST 2026
+    - **544** cloud service offerings were notified to report progress.
+    - **468** cloud service offerings have reported at this time.
 
 
-| Status | Explanation | # of Cloud Services Reporting | Overall % |
+| Status | Explanation | # of Cloud Services Reporting | Overall % of Cloud Services Reporting |
 | -- | -- | -- | -- |
-| Fully Migrated | They understood the assignment. ⭐ | ### | ##% |
+| Fully Migrated | They understood the assignment. ⭐ | 311 | 66% |
 | Partial Migration - Low Risk | Full migration planned before February 3, 2027. | ### | ##% |
 | Partial Migration - Med Risk | Full migration planned after February 3, 2027 but before March 7, 2027. | ### | ##% |
 | Partial Migration - High Risk | Full migration is not planned by March 7, 2027. | ## | ##% |
