@@ -7,6 +7,11 @@ nav = [
     #{ "Customer Experience" = "cx.md" },
   #  { "FAQs" = "faq.md" },
   #]},
+  { "Oversight and Compliance" = [
+    { "Reporting Status" = "status.md"},
+    { "Federal Agencies" = "agencies.md"},
+    { "Providers using Third-Party Services" = "third-party-use.md"}
+  ]},
   { "Progress Reports" = [
     { "Required Information" = "report.md" },
     { "Reference List of Applicable Rules" = "reference.md"},
@@ -174,3 +179,18 @@ as_creation = "created"
 as_update = "updated"
 datetime_format = "%Y-%m-%dT%H:%M:%S%z"
 default_timezone = "America/New_York"
+
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+markdown_description = """
+The FedRAMP VDR/VER Migration Resources website contains information about the requirements for fully migrating
+from traditional FedRAMP vulnerability management to risk-based management in compliance with CISA BOD 26-04.
+
+This site is specifically focused on migration progress reporting, including data collection, progress report
+schemas, agency oversight information, and examples.
+
+Read the [full text of all pages](https://www.fedramp.gov/vdr-migration/llms-full.txt) in one file.
+"""
+
+[project.plugins.llmstxt.sections]
+Pages = ["*.md", "**/*.md"]
