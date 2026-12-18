@@ -14,7 +14,7 @@ updated: "2026-11-10T15:00:00-0500"
 
 Added a Compliance and Oversight section with:
 
-- [Reporting Status](status.md) shows how FedRAMP Certified cloud services initially responded to the VDR/VER Migration data collection
+- [Reporting Status](status.md) is a placeholder that will show how FedRAMP Certified cloud services initially responded to the VDR/VER Migration data collection but we're having some...  issues... with some of the data.
 - [Federal Agencies](agencies.md) has FedRAMP guidance for ensuring BOD 26-04 compliance for FedRAMP Certified cloud services
 - [Providers Using Third-Party Services](third-party-use.md) is a placeholder page demonstrating that FedRAMP intends to provide additional guidance on third-party VDR/VER compliance in January.
 

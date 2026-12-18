@@ -1,19 +1,26 @@
 # Reporting Status
 
+!!! bug "We are having some data quality issues."
+
+    FedRAMP is reconciling approximately ~90 submissions that have flaws which require some direct intervention and review to understand and fix. We will provide a detailed status report the first week after Christmas.
+
+
+<!-- This is DRAFT INFORMATION DO NOT PROCESS
+
 !!! info "Reporting status is not updated automatically, this is a point in time snapshot!"
 
     - Last Update: Fri Dec 18 15:00:00 EST 2026
+
+    This data is being calculated manually at the moment and the numbers may fluctuate next time we update.
 
 ## Overall Data Collection Status
 
 | Overall Data Collection Status | # of Cloud Services | % of Cloud Services |
 | -- | -- | -- |
 | Notified to report on VDR/VER Migration progress | 544 | 100% |
-| Supplied a VDR/VER Migration Progress Report | 468 | #% |
-| Supplied a VDR/VER Migration Progress Report that failed validation | # | #% |
-| Asked to supply a VDR/VER Migration Progress Report later | # | #% |
-| Do not intend to supply a VDR/VER Migration Progress Report | # | #% |
-| Did not respond. 😭 | # | #% |
+| Supplied a VDR/VER Migration Progress Report | 471 | 86.% |
+| Did not supply a complete VDR/VER Migration Progress Report (various reasons and issues) | 69 | 12.7% |
+| Did not respond. 😭 | 4 | .7% |
 
 !!! warning "Administrative action from FedRAMP will begin the first week of January."
 
@@ -40,3 +47,6 @@
 
     FedRAMP is calculating the full migration plan date based on the last corrective action plan
     date for a MUST rule that is included in the progress report.
+
+
+-->
