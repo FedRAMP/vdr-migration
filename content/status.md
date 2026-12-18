@@ -1,6 +1,6 @@
 # Reporting Status
 
-!!! warning "Reporting status is not updated automatically, this is a point in time snapshot!"
+!!! tip "Reporting status is not updated automatically, this is a point in time snapshot!"
 
     Last Update: Fri Dec 18 15:00:00 EST 2026
 
@@ -19,7 +19,7 @@
     VDR/VER Migration Progress Report shows full migration targeted for after February 3, 2027 will
     be moved to In Remediation on the FedRAMP Marketplace during early January.
 
-!!! tip "Full migration"
+!!! success "Full migration"
 
     "Full migration" means the offering has attested that all VDR/VER rules with a force of MUST
     have been fully implemented and all rules with a force of SHOULD have been addressed.

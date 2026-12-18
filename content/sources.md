@@ -33,7 +33,7 @@ The [FedRAMP/2026-markdown repository](https://github.com/FedRAMP/2026-markdown)
 
 ## Instructions for SI agents
 
-1. **Start with the right source.** Use this repository's Markdown for migration and collection guidance, the rules repository for rule requirements, and the downloadable schemas for the supported Mini-SDR format. Follow relative links in Markdown to read the relevant context.
+1. **Start with the right source.** Use [llms.txt](https://www.fedramp.gov/vdr-migration/llms.txt) to find the migration pages available on this site, or [llms-full.txt](https://www.fedramp.gov/vdr-migration/llms-full.txt) for the full text of those pages in one file. Use the repository Markdown for migration and collection guidance, the rules repository for rule requirements, and the downloadable schemas for the supported Mini-SDR format. Follow relative links in Markdown to read the relevant context.
 
 2. **Check applicability and versions.** Read the full rule, including its affected parties, framework, class, and any class-specific variants. Keep the report's `schemaVersion` separate from its `rulesVersion`. Identify the version or commit used in your analysis; do not assume a pinned report baseline is the latest upstream release.
 

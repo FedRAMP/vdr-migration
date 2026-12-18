@@ -10,6 +10,14 @@ updated: "2026-11-10T15:00:00-0500"
 
 [Subscribe to changelog updates via RSS](feed_rss_updated.xml)
 
+## 2026-12-18 Added Agency Guidance and Status
+
+Added a Compliance and Oversight section with:
+
+- [Reporting Status](status.md) shows how FedRAMP Certified cloud services initially responded to the VDR/VER Migration data collection
+- [Federal Agencies](agencies.md) has FedRAMP guidance for ensuring BOD 26-04 compliance for FedRAMP Certified cloud services
+- [Providers Using Third-Party Services](third-party-use.md) is a placeholder page demonstrating that FedRAMP intends to provide additional guidance on third-party VDR/VER compliance in January.
+
 ## 2026-12-08 Updating Emergency Test Dates
 
 The December 3 and December 17 Emergency Test dates are now official.
