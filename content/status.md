@@ -2,12 +2,27 @@
 
 !!! warning "Reporting status is not updated automatically, this is a point in time snapshot!"
 
-    Last Update: Thu Dec 17 15:33:29 EST 2026
+    Last Update: Fri Dec 18 15:00:00 EST 2026
 
 
-| Status | # of Cloud Services Reporting | Overall % |
-| -- | -- | -- |
-| Fully Migrated | ### | ##% |
-| Migration in Progress | ### | ##% |
-| Status Not Reported | ### | ##% |
-| No Response | ## | ##% |
+| Status | Explanation | # of Cloud Services Reporting | Overall % |
+| -- | -- | -- | -- |
+| Fully Migrated | They understood the assignment. ⭐ | ### | ##% |
+| Partial Migration - Low Risk | Full migration planned before February 3, 2027. | ### | ##% |
+| Partial Migration - Med Risk | Full migration planned after February 3, 2027 but before March 7, 2027. | ### | ##% |
+| Partial Migration - High Risk | Full migration is not planned by March 7, 2027. | ## | ##% |
+| Unknown / No Response / Bad Data | FedRAMP is unable to make a determination based on information provided. | ## | ##% |
+
+!!! warning "Administrative action from FedRAMP will begin the first week of January."
+
+    Cloud service providers that have not responded to the FedRAMP emergency communication or whose
+    VDR/VER Migration Progress Report shows full migration targeted for after February 3, 2027 will
+    be moved to In Remediation on the FedRAMP Marketplace during early January.
+
+!!! tip "Full migration"
+
+    "Full migration" means the offering has attested that all VDR/VER rules with a force of MUST
+    have been fully implemented and all rules with a force of SHOULD have been addressed.
+
+    FedRAMP is calculating the full migration plan date based on the last corrective action plan
+    date for a MUST rule that is included in the progress report.
