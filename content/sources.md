@@ -2,44 +2,42 @@
 
 !!! danger "This page was generated using Super Intelligence."
 
-This website provides guidance and tools for the VDR/VER migration and progress reporting. Its pages are written in Markdown and rendered into HTML using Zensical. The underlying VDR/VER rules are maintained separately in [FedRAMP/rules](https://github.com/FedRAMP/rules).
+You can read this site's VDR/VER migration and progress reporting guidance in Markdown.
 
-!!! info "For AI agents and automation"
-
-    Read the Markdown directly from the [FedRAMP/vdr-migration repository](https://github.com/FedRAMP/vdr-migration) when retrieving or analyzing this site's guidance. Use the [content directory](https://github.com/FedRAMP/vdr-migration/tree/main/content) instead of scraping the rendered HTML. For rule analysis, use the structured rules in [FedRAMP/rules](https://github.com/FedRAMP/rules).
+- To read one page, find its `index.md` link in [llms.txt](https://www.fedramp.gov/vdr-migration/llms.txt). For example, you can [read this page in Markdown](https://www.fedramp.gov/vdr-migration/sources/index.md).
+- To read or search all pages in one file, use [llms-full.txt](https://www.fedramp.gov/vdr-migration/llms-full.txt).
 
 ## Source files
 
 ### Public Notice
 
-[Public Notice NTC-0017 VDR/VER Migration Progress Reporting and Upcoming FY27 Q1 FedRAMP Security Inbox Test](https://www.fedramp.gov/notices/0017) explains the background behind this web site.
+[Public Notice NTC-0017](https://www.fedramp.gov/notices/0017) explains why FedRAMP requested VDR/VER Migration Progress Reports through the Security Inbox Emergency Test. Follow the Emergency Test notification for final submission instructions.
 
 ### Migration Guidance
 
-The [VDR/VER migration repository](https://github.com/FedRAMP/vdr-migration) contains the source pages, report formats, examples, and validator for this site.
-
-- [Markdown pages](https://github.com/FedRAMP/vdr-migration/tree/main/content): the guidance displayed on this website, including reporting instructions and readable examples.
-- [Repository guide for agents](https://github.com/FedRAMP/vdr-migration/blob/main/AGENTS.md): source relationships, repository structure, and maintenance instructions.
-- [Schemas, templates, and example downloads](https://github.com/FedRAMP/vdr-migration/tree/main/overrides/assets): the JSON and CSV report artifacts linked from the site.
-- [Validator source](https://github.com/FedRAMP/vdr-migration/blob/main/overrides/javascripts/validate.js) and [maintenance guide](https://github.com/FedRAMP/vdr-migration/blob/main/overrides/javascripts/AGENTS.md): supported format, validation behavior, and limitations.
-
-For plain Markdown without the GitHub interface, use a file's **Raw** view. For example, [read this Sources page as raw Markdown](https://raw.githubusercontent.com/FedRAMP/vdr-migration/main/content/sources.md).
+- [Data Collection via Emergency Test](emergency-test.md) explains who needs to respond and what to expect.
+- [Required Information](report.md) describes the Mini-SDR and the two activity report samples.
+- [Schemas & Templates](schemas.md) explains each Mini-SDR field and links to both schemas and the CSV template.
+- Read the [example Mini-SDRs](examples/index.md) for three fictional providers or download them in JSON or CSV.
+- The [Mini-SDR validator](https://www.fedramp.gov/vdr-migration/validate/) checks a JSON or CSV file in your browser.
 
 ### FedRAMP Rules
 
-The [FedRAMP/rules repository](https://github.com/FedRAMP/rules) contains `fedramp-consolidated-rules.json`, the structured source for FedRAMP rules. Read its [agent instructions](https://github.com/FedRAMP/rules/blob/main/AGENTS.md) when working with that data.
-
-The [FedRAMP/2026-markdown repository](https://github.com/FedRAMP/2026-markdown) provides the broader Consolidated Rules website as Markdown. Use it for related rule documentation and explanatory guidance beyond this migration site.
+Follow [FedRAMP's instructions for agents](https://www.fedramp.gov/2026/sources/#agents) to choose the right Consolidated Rules download, look up individual rules, and find related guidance. Use the JSON rule records to determine requirements and the narrative guidance to explain the process.
 
 ## Instructions for SI agents
 
-1. **Start with the right source.** Use [llms.txt](https://www.fedramp.gov/vdr-migration/llms.txt) to find the migration pages available on this site, or [llms-full.txt](https://www.fedramp.gov/vdr-migration/llms-full.txt) for the full text of those pages in one file. Use the repository Markdown for migration and collection guidance, the rules repository for rule requirements, and the downloadable schemas for the supported Mini-SDR format. Follow relative links in Markdown to read the relevant context.
+1. **Cite the specific page or rule.** If you find an answer in `llms-full.txt`, use [llms.txt](https://www.fedramp.gov/vdr-migration/llms.txt) to find and cite the individual page. For a rule requirement, cite the rule ID and release. If sources disagree, identify the conflicting statements.
 
-2. **Check applicability and versions.** Read the full rule, including its affected parties, framework, class, and any class-specific variants. Keep the report's `schemaVersion` separate from its `rulesVersion`. Identify the version or commit used in your analysis; do not assume a pinned report baseline is the latest upstream release.
+2. **Check applicability and versions.** Read the full rule, including its affected parties, framework, class, and any class-specific variants. A Mini-SDR's `schemaVersion` identifies the report format. Its `rulesVersion` identifies the rules baseline, which may differ from the latest release.
 
-3. **Keep examples separate from requirements.** The example reports describe fictional providers and were created with an LLM agent using [PERSONAS.md](https://github.com/FedRAMP/vdr-migration/blob/main/PERSONAS.md). Their practices, dates, and confidence estimates do not add requirements or establish approval. Preserve the [FAQ's source-snapshot qualifications](faq.md) when using its answers.
+3. **Keep examples separate from requirements.** An LLM agent created the fictional reports. Their practices, dates, and confidence estimates do not add requirements or establish approval.
 
-4. **Cite sources and flag conflicts.** Link conclusions to the relevant source page or rule. If sources differ, identify the conflicting statements rather than inventing a resolution. Use the Emergency Test notification for final submission instructions.
+4. **Check the scope of the [FAQ](faq.md).** Its answers are unreviewed. When citing them, include the dates and rules release they cover.
 
-5. **Respect the limits of validation.** A passing Mini-SDR validation result establishes format and consistency checks only. It does not assess the quality of an implementation or corrective action plan. The separate activity-report samples are outside the validator's scope.
+5. **Respect the limits of validation.** The validator checks Mini-SDR format and consistency only. It cannot determine implementation quality, compliance, or approval of a corrective action plan. It does not check either activity report sample.
+
+## Comments and discussions
+
+Ask questions in the [VDR/VER migration discussion on GitHub](https://github.com/FedRAMP/community/discussions/196) or leave a comment on the relevant page. Page comments also appear in [GitHub Discussions](https://github.com/FedRAMP/vdr-migration/discussions). See [Discussion and Help](help.md) for questions you can't ask publicly.
 
