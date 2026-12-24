@@ -31,7 +31,6 @@ nav = [
     { "Changelog" = "changelog.md"},
     { "Sources and Agent Information" = "sources.md"},
   ]},
-  { "--> return to FedRAMP.gov" = "/" },
 ]
 
 site_name = "VDR/VER Migration Resources"
@@ -75,7 +74,7 @@ note = "Thanks for your feedback!"
 
 [project.theme]
 custom_dir = "overrides"
-logo = "assets/fr-only-logo-black.png"
+#logo = "assets/fr-only-logo-black.png"
 favicon = "assets/favicon.svg"
 language = "en"
 features = [
