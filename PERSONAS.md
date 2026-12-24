@@ -84,7 +84,7 @@ No infrastructure scans or compliance assessments were performed for these ficti
 
 ## Logo assets and generation prompts
 
-Generated with the built-in image-generation tool and saved under `overrides/assets/examples/logos/`: [Aster](overrides/assets/examples/logos/aster.png), [Harbor](overrides/assets/examples/logos/harbor.png), and [Smallbrook](overrides/assets/examples/logos/smallbrook.png). The pages display each at 112 pixels wide with descriptive alternative text. Harbor and Smallbrook retain generated transparency; Aster uses a white background after the transparent drafts were insufficiently legible.
+The built-in image-generation tool created the [Aster](content/assets/examples/logos/aster.png), [Harbor](content/assets/examples/logos/harbor.png), and [Smallbrook](content/assets/examples/logos/smallbrook.png) logos. Keep the PNGs under `content/assets/examples/logos/` so Zensical can resolve the Markdown image paths during strict builds. The pages display each at 112 pixels wide with descriptive alternative text. Harbor and Smallbrook retain generated transparency. Aster uses a white background because the transparent drafts were hard to read.
 
 Final selected prompts:
 
