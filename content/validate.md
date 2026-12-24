@@ -1,8 +1,14 @@
+---
+description: "Check a JSON or CSV Mini-SDR in your browser for missing rules, invalid fields, and inconsistent responses before submitting your report."
+---
+
 # Validate a Mini-SDR
 
 Choose a UTF-8 JSON or CSV file, or paste its contents below. The validator processes the contents in your browser memory; its code does not upload them or write them to browser storage. Clear the form when finished. This website also loads analytics; verification of the complete page's network behavior is tracked separately from the validator's code checks.
 
-This checks the Mini-SDR format `0.2.0` and rules baseline `2026.11.02.01`, including all 37 provider rules, framework/class applicability, required fields, and per-rule corrective actions. It does not validate the separate activity-report samples or determine implementation quality, adequate explanations, compliance, or CAP approval.
+For Mini-SDR format `0.2.0`, set `rulesVersion` to `2026.11.02.01`, `CR26.v33`, or `CR26.v34`. Use the same version in every CSV row.
+
+The validator checks all 37 provider rules, framework/class applicability, required fields, and per-rule corrective actions. It does not validate the separate activity-report samples or determine implementation quality, adequate explanations, compliance, or CAP approval.
 
 The input limit is **5 MiB**. CSV must use the template's 22 columns in their original order. Keep one offering per file and include every rule; excluded rules still need an explained `Not Applicable` response. See [Schemas & Templates](schemas.md) for field requirements or download a fictional [example](examples/index.md) to try the validator.
 

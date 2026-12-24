@@ -24,7 +24,7 @@ The browser adapter initializes after DOM readiness. A `MutationObserver` detect
 
 ## Supported contract
 
-Only format `0.2.0`, rules `2026.11.02.01`, and these profiles are supported: Rev5 B/C/D and 20x B/C. Do not silently accept later versions, Class A, or 20x D.
+Use format `0.2.0` with `rulesVersion` set to `2026.11.02.01`, `CR26.v33`, or `CR26.v34`. These are the only values in the frozen `RULES_VERSIONS` array. The singular `RULES_VERSION` export retains the original baseline for existing callers. Supported profiles remain Rev5 B/C/D and 20x B/C. Do not silently accept other versions, Class A, or 20x D.
 
 JSON permits only `metadata` and `responses` at the root. Metadata requires exactly the eight documented fields: `schemaVersion`, `rulesVersion`, `providerName`, `offeringName`, `framework`, `class`, `asOfDate`, and `fedrampId`. Names and ID must contain non-whitespace text. Version and profile values are exact and case-sensitive; the date must be real.
 
@@ -60,13 +60,15 @@ JSON locations use escaped JSON Pointer paths. Duplicate-key results also carry 
 
 The lookup was derived on November 8, 2026 from all 37 provider-rule `get_rule` records returned by FedRAMP MCP. Rules version: `2026.11.02.01`; source commit: `64fa769510416fa75fd00a4689466094265b8083`; imported snapshot synchronized November 6, 2026. This establishes the imported baseline, not current upstream freshness. The test fixture retains source framework, applicability, force, variants, and JSON paths.
 
+The [fixture](../../tests/fixtures/validator-applicability.json) records the `CR26.v33` tag and the `CR26.v34` development revision inspected on December 24, 2026. Both matched the original 37 rule IDs and all 185 force or exclusion values. The development revision has a January 5, 2027 metadata date. Recheck the published version when available. Rule wording can differ even when the validation checks agree.
+
 To refresh:
 
-1. Check MCP status and record imported version, commit, and synchronization time. Retrieve every provider-affecting VDR/VER rule, including `varies_by_class` entries. Do not use the textual force label alone.
-2. Resolve subset applicability (affected party, framework/type, classes) and the rule's framework. Resolve each supported class variant. Use `null` for excluded rules; this is different from MAY.
+1. Record the version, revision, and source of the [Consolidated Rules](https://www.fedramp.gov/2026/sources/). Distinguish published downloads, branch revisions, and imported snapshots. Retrieve every provider-affecting VDR/VER rule, including `varies_by_class` entries.
+2. Check the affected parties, certification type, path, class, and effective dates. Resolve class-specific applicability and force overrides. Use `null` for excluded rules. MAY is an applicable force.
 3. Compare the set and each profile cell against the retained source fixture. Preserve all required responses even where a profile excludes a rule. Review changes to scope or report fields with the user before implementation.
 4. Update the inline table, provenance, independent source fixture, and tests together. Do not generate the runtime script or fetch rules during validation.
-5. Align JSON Schema conditional references, CSV Schema conditions, templates, examples, `content/schemas.md`, `content/requirements.md`, and plan records when their contract or rule set changes. Revalidate all six examples and recalculate any affected summaries. Do not automatically change reporting dates or persona narratives.
+5. Align JSON Schema, CSV Schema, templates, examples, `content/schemas.md`, and `content/reference.md` when their contract or rule set changes. Revalidate all six examples and recalculate any affected summaries. Do not automatically change reporting dates or persona narratives.
 
 ## Privacy, rendering, accessibility, and checks
 
@@ -88,7 +90,7 @@ Optional JSON Schema comparison uses a preinstalled AJV 2020-12 plus ajv-formats
 AJV_MODULE_DIR=/absolute/path/to/node_modules node --test tests/validator.test.cjs
 ```
 
-The oracle test must compare 4,879 cases without mismatches. Without that environment variable it is explicitly skipped. Export equivalent cases for CSV Schema 1.1 comparison with `VALIDATOR_CASES_OUTPUT=/tmp/validator-cases.json`. Use The National Archives CSV Validator 1.4.4 on the exported CSV and `overrides/assets/implementation-status.csvs`; exclude the missing-rule-only case from oracle parity because coverage is a companion check. This external engine is not a browser/runtime dependency.
+The oracle test must compare all generated cases without mismatches. Without that environment variable it is explicitly skipped. Export equivalent cases for CSV Schema 1.1 comparison with `VALIDATOR_CASES_OUTPUT=/tmp/validator-cases.json`. Use The National Archives CSV Validator 1.4.4 on the exported CSV and `overrides/assets/implementation-status.csvs`. Exclude the missing-rule-only case from oracle parity because coverage is a companion check. This external engine is not a browser/runtime dependency.
 
 Run `zensical build`, inspect generated script and download links under `/vdr-migration/`, then test direct loading and instant navigation in a browser. Include file/paste, JSON/CSV, keyboard operation, hostile strings, 5 MiB boundaries, read failures/cancellation, clear, history restoration, and leaving/returning repeatedly. Inspect network and storage with the site's analytics enabled using synthetic data. Static inspection of the validator alone does not prove privacy of third-party page scripts. Record actual browser and deployment limitations in `PLAN-STEP4.md`; leave acceptance checks open when unperformed.
 

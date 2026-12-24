@@ -1,3 +1,7 @@
+---
+description: "Prepare a VDR/VER Migration Progress Report with a Mini-SDR and two activity report samples. Review what each sample should cover."
+---
+
 # VDR/VER Migration Progress Report
 
 Prepare the following in response to [Public Notice NTC-0017](https://fedramp.gov/notices/0017) for the upcoming FY27 Q1 Security Inbox Test:

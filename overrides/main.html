@@ -2,6 +2,9 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if page.meta and page.meta.description %}
+    <meta property="og:description" content="{{ page.meta.description | e }}">
+  {% endif %}
   <link rel="alternate" type="application/rss+xml"
         title="{{ config.site_name }} Changelog"
         href="{{ 'feed_rss_updated.xml' | url }}">

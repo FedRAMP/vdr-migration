@@ -1,3 +1,7 @@
+---
+description: "Document a corrective action plan for each VDR/VER rule that needs one. Choose a plan status and record the required dates and explanations."
+---
+
 # Corrective Action Plans
 
 Please include a Corrective Action Plan (CAP) for each VDR/VER rule that is not fully implemented in advance. There is no need for an overall CAP or separate attachment, as this can be generated automatically from your Progress Report Mini-SDR.

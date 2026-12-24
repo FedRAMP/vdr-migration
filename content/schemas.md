@@ -1,18 +1,24 @@
+---
+description: "Download the Mini-SDR JSON and CSV schemas and CSV template. Check required fields, version numbers, and how to record corrective actions."
+---
+
 # Progress Report Mini-SDR Schemas and Templates
 
-The VDR/VER Migration Progress Report must include a simplified Security Decision Record (SDR) that is designed specifically for this use case - we call it a Progress Report Mini-SDR. It can be supplied in either CSV or JSON, depending on whether you need to build it by hand or can use programmatic tools to automatically generate the file.
+The VDR/VER Migration Progress Report includes a simplified Security Decision Record called a Mini-SDR. You can generate it as JSON or fill out the CSV template.
+
+Use `0.2.0` for `schemaVersion`. For `rulesVersion`, enter the [rules version](https://www.fedramp.gov/2026/sources/rules/) you used for the report. Both schemas and the [validator](validate.md) accept `2026.11.02.01`, `CR26.v33`, or `CR26.v34`. These values are case-sensitive. Existing reports using `2026.11.02.01` remain valid without a version change.
 
 === "JSON"
 
     [JSON schema](assets/implementation-status.schema.json)
 
-    A JSON template is not provided - please use the JSON schema to programmatically build a proper JSON Mini-SDR. If you need to manually edit a text document, please use the CSV template.
+    Use the JSON schema to generate a Mini-SDR programmatically. For manual editing, use the CSV template.
 
 === "CSV"
 
     [Download CSV template](assets/implementation-status.csv) | [CSV schema](assets/implementation-status.csvs)
 
-    The CSV template has 22 columns. Its blank answers, including `fedrampId`, must be completed before the file can pass validation. Keep the column names and order. If a column is not applicable in certain situations, either leave it blank or mark it `Not Applicable` as appropriate (it varies, follow the instructions below).
+    The CSV template starts with `CR26.v33` in the `rulesVersion` column. If you used another supported version, change it in all 37 rows. Keep the 22 column names and their order. Fill in the required fields, including `fedrampId`, and follow the field instructions below for blank and `Not Applicable` values.
 
     This template is a little... janky...  because CSV does not handle conditional logic well. This means you have to put a bunch of data into each row that will be the same in the entire file so that we can easily use automation at scale to pull the status of anything supplied in CSV.
 
@@ -31,7 +37,7 @@ All fields below are required. Repeated CSV metadata must be identical across ro
 | Field | What to enter |
 | --- | --- |
 | `schemaVersion` | `0.2.0` |
-| `rulesVersion` | `2026.11.02.01`. This format uses this specific rules baseline |
+| `rulesVersion` | `2026.11.02.01`, `CR26.v33`, or `CR26.v34` |
 | `providerName` | Provider name, matching the Marketplace information |
 | `offeringName` | Cloud service offering name, matching the Marketplace information |
 | `framework` | `Rev5` or `20x` |

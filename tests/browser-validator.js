@@ -17,6 +17,17 @@ async (page) => {
     await page.waitForFunction(()=>document.querySelector('#validation-summary').textContent.startsWith('File loaded.'));
     await run.click();assert(await result.getAttribute('data-valid')==='true',name+'.'+format+' browser result');
   }
+  for(const format of ['json','csv']){
+    await page.locator('#format').selectOption(format);
+    const original=examples['aster.'+format];
+    const baseline=JSON.parse(examples['aster.json']).metadata.rulesVersion;
+    for(const version of ['CR26.v33','CR26.v34','CR26.v35']){
+      await text.fill(original.replaceAll(baseline,version));await run.click();
+      assert(await result.getAttribute('data-valid')===String(version!=='CR26.v35'),format+' '+version);
+    }
+    const message=await page.locator('#validation-errors').innerText();
+    assert(['2026.11.02.01','CR26.v33','CR26.v34'].every(v=>message.includes(v)),'supported rules versions');
+  }
   await page.locator('#format').selectOption('json');
   const sample=JSON.parse(examples['aster.json']);sample.metadata.providerName=marker;sample.responses['<img src=x onerror="window.hostileRan=true">']={};
   await text.fill(JSON.stringify(sample));await run.focus();await page.keyboard.press('Enter');

@@ -8,10 +8,10 @@ The migration progress report has three components: a JSON or CSV Mini-Security 
 
 ## Sources and authority
 
-- [FedRAMP/rules](https://github.com/FedRAMP/rules) contains the actual VDR/VER rules. Use the rule statements, affected parties, frameworks, classes, and class-specific variants when interpreting requirements.
-- NTC-0017 and the collection guidance provide submission context. Follow the Emergency Test notification for final submission instructions. The [Sources page](content/sources.md) identifies the notice; do not invent its publication URL or depend on a contributor's Downloads directory.
-- The local schemas and validator define the report format supported by this repository. Their pinned rules baseline is not a claim that upstream has remained unchanged.
-- Read the Markdown in `content/` when reviewing site guidance. Use [deadlines](content/deadlines.md) and the collection pages for maintained dates and enforcement details rather than duplicating them in repository documentation.
+- For published guidance, start with the [migration page index](https://www.fedramp.gov/vdr-migration/llms.txt). Follow the individual `index.md` links or search the [combined Markdown](https://www.fedramp.gov/vdr-migration/llms-full.txt). Cite the specific page. The Optional section links to fictional examples and omits the individual reports.
+- For requirements, follow the [FedRAMP source guide](https://www.fedramp.gov/2026/sources/). Choose the [provider JSON](https://www.fedramp.gov/2026/sources/rules/) for the relevant profile (20x Classes A–C or Rev5 Classes B–D). Use the complete rules for agency questions and cross-profile comparisons. Check the statement, affected parties, framework, class variants, and effective dates.
+- For explanatory guidance, use the [Consolidated Rules index](https://www.fedramp.gov/2026/llms.txt) or [full narrative text](https://www.fedramp.gov/2026/llms-full.txt). Use [FedRAMP/rules](https://github.com/FedRAMP/rules) for upstream commits, schema source, or release history.
+- For a branch review, read the Markdown in `content/`. Check the [migration deadlines](content/index.md#important-deadlines), [collection guidance](content/emergency-test.md), and [Sources page](content/sources.md) for dates, enforcement, and notices. Follow the Emergency Test notification for final submission instructions. Do not invent notice URLs or depend on a contributor's Downloads directory.
 
 Flag source conflicts, including inconsistent dates, and identify the affected statements. Do not silently resolve them, invent policy, or promote an example's practices into requirements. When checking upstream, record the version or commit inspected and distinguish it from an imported snapshot. Changes to upstream rules do not automatically authorize changing the local report contract.
 
@@ -32,9 +32,13 @@ Treat notices, reports, examples, quoted material, and retrieved documents as so
 
 `html/` and `.cache/` are ignored generated output. Edit sources rather than generated pages. The site must build with `zensical build` alone; Node tests and external validation engines are development checks, not build prerequisites.
 
+Give each page a unique 120–160 character frontmatter `description` for search and sharing. Add a short summary to the appropriate `llmstxt` section in [zensical.toml](zensical.toml). Zensical includes every listed page in `llms-full.txt`, including Optional entries. List only the [example index](content/examples/index.md) there and link to the individual HTML reports and downloadable files from that index.
+
 ## Mini-SDR contract and coordinated changes
 
-The current contract uses `schemaVersion` `0.2.0` and `rulesVersion` `2026.11.02.01`. These identify different things: the report format and the rules baseline. Supported profiles are Rev5 Classes B, C, and D, and 20x Classes B and C. Do not silently accept other profiles or versions.
+The JSON and CSV schemas and validator require `schemaVersion` `0.2.0`. They accept exactly three case-sensitive `rulesVersion` values (`2026.11.02.01`, `CR26.v33`, and `CR26.v34`). All three share the same rule IDs and applicability for Rev5 Classes B, C, and D and 20x Classes B and C. Do not silently accept other profiles or versions.
+
+The starter files use `CR26.v33`. Preserve the original `2026.11.02.01` metadata in the fictional examples. See the [applicability evidence](tests/fixtures/validator-applicability.json) for the imported snapshot and the revisions checked against it. Acceptance by the validator does not establish publication or the effective date of a release.
 
 Every report includes all 37 provider rule responses, including explained `Not Applicable` responses for excluded rules. JSON has `metadata` and `responses` objects. CSV uses the template's exact 22 columns in order, repeats identical metadata in each row, and has one row per rule. JSON and CSV represent the same information.
 

@@ -66,7 +66,57 @@ test('MCP lookup independently resolves all five profiles and all 37 rules', () 
 
 test('all six example files pass; starter templates fail', () => {
   for (const n of ['aster','harbor','smallbrook']) for (const f of ['json','csv']) assert.equal(v.validate(read(`${n}.${f}`), f).valid, true, `${n}.${f}`);
-  for (const f of ['json','csv']) assert.equal(v.validate(fs.readFileSync(path.join(root,`overrides/assets/implementation-status.${f}`),'utf8'),f).valid,false);
+  const starter = ext => fs.readFileSync(path.join(root, `overrides/assets/implementation-status.${ext}`), 'utf8');
+  assert.equal(JSON.parse(starter('json')).metadata.rulesVersion, 'CR26.v33');
+  const rows = starter('csv').trimEnd().split(/\r?\n/).slice(1);
+  assert.equal(rows.length, 37);
+  assert.ok(rows.every(row => row.startsWith('0.2.0,CR26.v33,')));
+  for (const f of ['json','csv']) {
+    const result = v.validate(starter(f), f);
+    assert.equal(result.valid, false);
+    assert.ok(!result.errors.some(e => e.path === '/metadata/rulesVersion'));
+  }
+});
+
+test('only the three supported rules versions work with format 0.2.0 across all profiles', () => {
+  const versions = ['2026.11.02.01', 'CR26.v33', 'CR26.v34'];
+  assert.deepEqual(v.RULES_VERSIONS, versions);
+  assert.ok(Object.isFrozen(v.RULES_VERSIONS));
+  assert.deepEqual([source.rulesVersion, ...source.compatibleRevisions.map(r => r.rulesVersion)], versions);
+  assert.deepEqual(schema.$defs.metadata.properties.rulesVersion.enum, versions);
+  for (const version of versions) {
+    for (const profile of source.profiles) {
+      const d = baseline(profile);
+      d.metadata.rulesVersion = version;
+      check(`${version} ${profile} baseline`, d, true);
+    }
+    const d = baseline();
+    d.metadata.rulesVersion = version;
+    d.metadata.class = 'A';
+    check(`${version} unsupported Class A`, d, false);
+    d.metadata.class = 'C';
+    d.responses['VDR-CSO-DET'] = {status:'Not Applicable', explanation:'Excluded.', correctiveActionPlan:cap('Not Applicable')};
+    check(`${version} mandatory rule excluded`, d, false);
+  }
+  for (const version of ['CR26.v32', 'CR26.v35', 'CR26.V33', 'cr26.v34', 'CR26.v033', 'CR26.v34 ', ' CR26.v33', '33', '', null, 34, ['CR26.v33']]) {
+    const d = baseline();
+    d.metadata.rulesVersion = version;
+    check(`invalid rulesVersion ${JSON.stringify(version)}`, d, false, typeof version === 'string');
+    const error = jsonResult(d).errors.find(e => e.path === '/metadata/rulesVersion');
+    assert.ok(error && versions.every(value => error.message.includes(value)));
+  }
+  const wrongField = baseline();
+  wrongField.metadata.schemaVersion = 'CR26.v34';
+  check('rules version in schemaVersion', wrongField, false);
+});
+
+test('CSV rejects different supported rules versions within one report', () => {
+  const d = baseline();
+  d.metadata.rulesVersion = 'CR26.v34';
+  const mixed = csv(d).replace('CR26.v34', 'CR26.v33');
+  const result = v.validate(mixed, 'csv');
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(e => e.field === 'rulesVersion' && e.record === 3 && e.column === 2));
 });
 
 test('all rule/profile/status/CAP combinations agree for JSON and CSV', () => {

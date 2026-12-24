@@ -1,8 +1,8 @@
+---
+description: "Explain VDR/VER migration gaps, risks to agency data, and corrective actions so agency customers can assess their use of your cloud service."
+---
+
 # Customer Experience
-
-!!! bug "this needs better content"
-
-    it's intended to remind folks to consider the agency perspective
 
 FedRAMP makes certification decisions. Each agency determines whether the risk of using a cloud service is acceptable for its own use case. A FedRAMP grace period does not change an agency's obligations or require it to accept a provider's migration timeline.
 

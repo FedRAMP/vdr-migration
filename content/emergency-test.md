@@ -1,3 +1,7 @@
+---
+description: "Find out which providers must respond to the Security Inbox Emergency Test, what the form asks for, and which offerings are exempt."
+---
+
 # Data Collection via Emergency Test
 
 FedRAMP announced that VDR/VER Migration Progress Reports will be collected via the FY27 Q1 Security Inbox Emergency Test in [Public Notice NTC-0017](https://www.fedramp.gov/notices/0017). This page contains information about what to expect for this Emergency Test.

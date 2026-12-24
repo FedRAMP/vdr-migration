@@ -172,7 +172,8 @@ enabled = true
 feed_title = "VDR/VER Migration Resources Changelog"
 match_path = "^changelog\\.md$"
 length = 1
-abstract_chars_count = 4096
+# Publish the changelog body. A length limit makes Zensical use the page description instead.
+abstract_chars_count = -1
 
 [project.plugins.rss.date_from_meta]
 as_creation = "created"
@@ -183,14 +184,40 @@ default_timezone = "America/New_York"
 [project.plugins.llmstxt]
 full_output = "llms-full.txt"
 markdown_description = """
-The FedRAMP VDR/VER Migration Resources website contains information about the requirements for fully migrating
-from traditional FedRAMP vulnerability management to risk-based management in compliance with CISA BOD 26-04.
+Use this site for migration and progress reporting guidance. For VDR/VER requirements, use the
+[machine-readable FedRAMP rules](https://www.fedramp.gov/2026/sources/) for the applicable profile and release.
 
-This site is specifically focused on migration progress reporting, including data collection, progress report
-schemas, agency oversight information, and examples.
-
-Read the [full text of all pages](https://www.fedramp.gov/vdr-migration/llms-full.txt) in one file.
+[Read the guidance in one file](https://www.fedramp.gov/vdr-migration/llms-full.txt).
+The Optional section links to fictional, non-normative examples. The individual reports are excluded from the combined text.
 """
 
+# Zensical uses these summaries for llms.txt and page frontmatter for search and sharing.
 [project.plugins.llmstxt.sections]
-Pages = ["*.md", "**/*.md"]
+"Migration Overview & Reporting" = [
+  { "index.md" = "Migration deadlines, the grace period, and consequences of incomplete migration." },
+  { "emergency-test.md" = "Who must respond to the Security Inbox Emergency Test, exemptions, and expected questions." },
+  { "report.md" = "What to include in the Mini-SDR and both activity report samples." },
+  { "cap.md" = "How to document corrective actions, status, and target dates for individual rules." },
+  { "submitting-updates.md" = "Plans for optional progress report updates. The submission process is still pending." },
+]
+"Schemas, Reference & Validation" = [
+  { "reference.md" = "The 37 Mini-SDR rules and how they apply across supported profiles." },
+  { "schemas.md" = "JSON and CSV schemas, the CSV template, field definitions, and supported versions." },
+  { "validate.md" = "What the Mini-SDR validator checks and how to interpret errors." },
+  { "faq.md" = "Unreviewed answers based on discussions through November 6, 2026." },
+]
+"Oversight & Stakeholders" = [
+  { "status.md" = "Status of FedRAMP's review of migration report submissions." },
+  { "agencies.md" = "How agencies can review migration progress and assess risk under CISA BOD 26-04." },
+  { "third-party-use.md" = "Planned follow-up on migration disclosures to other FedRAMP Certified services." },
+  { "cx.md" = "How providers can explain migration gaps and risks to agency customers." },
+  { "help.md" = "Public discussions, page comments, and private help options." },
+]
+"Site Metadata & Updates" = [
+  { "sources.md" = "Where to find published Markdown, rules downloads, and instructions for agents." },
+  { "changelog.md" = "Changes to the site and a link to the RSS feed." },
+]
+# full_output includes every selected page, even under Optional. Keep only the index here.
+Optional = [
+  { "examples/index.md" = "Fictional, non-normative Mini-SDRs with links to the readable reports and JSON and CSV files." },
+]

@@ -1,3 +1,7 @@
+---
+description: "Check FedRAMP’s VDR/VER migration deadlines, what counts as full migration, and what happens if a cloud service needs more time."
+---
+
 # Overview of the FedRAMP VDR/VER Migration
 
 The VDR/VER migration deadline is **December 7, 2026.** There is an automatic grace period until **March 7, 2027.**

@@ -1,3 +1,7 @@
+---
+description: "Ask a VDR/VER migration question in the FedRAMP community, comment on a specific page, or find the form for issues that require private help."
+---
+
 # Discussion and Help
 
 FedRAMP primarily provides support for public-facing questions and problems via the FedRAMP Community on GitHub. We prefer to answer questions in public where all members of the community can participate and benefit from the discussion and answers.

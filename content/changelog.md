@@ -1,14 +1,19 @@
 ---
+description: "Track changes to FedRAMP’s VDR/VER migration guidance, reporting instructions, and agency resources or subscribe to the changelog feed."
 created: "2026-11-01T16:37:35-0500"
 # Advance updated when adding content, not for rebuilds alone. Use the actual
 # update time and offset (-0500 in standard time, -0400 in daylight saving time).
-# Keep created unchanged; put newest entries first for the 4,096-character feed.
-updated: "2026-11-10T15:00:00-0500"
+# Keep created unchanged. Put the newest entries first in the feed.
+updated: "2026-12-24T15:06:30-0500"
 ---
 
 # VDR/VER Migration Resources Changelog
 
 [Subscribe to changelog updates via RSS](feed_rss_updated.xml)
+
+## 2026-12-24 Additional Mini-SDR rules versions
+
+The [JSON and CSV schemas](schemas.md) and [validator](validate.md) now accept `CR26.v33` and `CR26.v34` alongside `2026.11.02.01`. The report format remains `0.2.0`. The CSV template starts with `CR26.v33`. We also corrected a syntax error in the CSV schema's risk and compensation fields.
 
 ## 2026-12-18 Added Agency Guidance and Status
 

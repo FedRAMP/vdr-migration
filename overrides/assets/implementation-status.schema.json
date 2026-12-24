@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://www.fedramp.gov/vdr-migration/assets/implementation-status.schema.json",
   "title": "VDR/VER Migration Progress Report Mini-SDR",
-  "description": "One offering and one response for every provider-facing VDR/VER rule, with per-rule corrective action plans. Format version 0.2.0; rules baseline 2026.11.02.01.",
+  "description": "Mini-SDR format 0.2.0 for one offering. Include one response for each of the 37 provider-facing VDR/VER rules and any per-rule corrective action plans.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -287,7 +287,11 @@
           "const": "0.2.0"
         },
         "rulesVersion": {
-          "const": "2026.11.02.01"
+          "enum": [
+            "2026.11.02.01",
+            "CR26.v33",
+            "CR26.v34"
+          ]
         },
         "providerName": {
           "type": "string",

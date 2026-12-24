@@ -1,6 +1,6 @@
 /* VDR/VER Mini-SDR validator. See AGENTS.md beside this file for maintenance.
  * No dependencies, network requests, storage, or generated code.
- * Format 0.2.0; rules 2026.11.02.01.
+ * Mini-SDR format 0.2.0.
  */
 (function (root, factory) {
   "use strict";
@@ -13,13 +13,17 @@
 })(typeof window === "undefined" ? globalThis : window, function () {
   "use strict";
   const SCHEMA_VERSION = "0.2.0";
+  // Retain the original baseline for callers using the singular export.
   const RULES_VERSION = "2026.11.02.01";
+  const RULES_VERSIONS = Object.freeze([RULES_VERSION, "CR26.v33", "CR26.v34"]);
   const MAX_BYTES = 5 * 1024 * 1024;
   const MAX_ERRORS = 200;
   const MAX_DEPTH = 64;
   const PROFILES = ["Rev5/B", "Rev5/C", "Rev5/D", "20x/B", "20x/C"];
   // Derived from all 37 FedRAMP MCP get_rule records on 2026-11-08.
   // Imported 2026-11-06, commit 64fa769510416fa75fd00a4689466094265b8083.
+  // The supported profiles have the same rule IDs and forces in both CR26
+  // revisions. See tests/fixtures/validator-applicability.json for provenance.
   // Columns follow PROFILES. null means excluded, not optional.
   const M = "MUST", N = "MUST NOT", S = "SHOULD", T = "SHOULD NOT", Y = "MAY";
   const APPLICABILITY = {
@@ -228,7 +232,7 @@
       const m = data.metadata;
       for (const key of ["providerName", "offeringName", "fedrampId"]) if (has(m, key)) text(m[key], pointer("/metadata", key), true);
       if (has(m, "schemaVersion") && m.schemaVersion !== SCHEMA_VERSION) issues.add("/metadata/schemaVersion", `Supported format version: ${SCHEMA_VERSION}.`);
-      if (has(m, "rulesVersion") && m.rulesVersion !== RULES_VERSION) issues.add("/metadata/rulesVersion", `Supported rules version: ${RULES_VERSION}.`);
+      if (has(m, "rulesVersion")) choice(m.rulesVersion, "/metadata/rulesVersion", RULES_VERSIONS);
       if (has(m, "framework")) choice(m.framework, "/metadata/framework", ["Rev5", "20x"]);
       if (has(m, "class")) choice(m.class, "/metadata/class", m.framework === "20x" ? ["B", "C"] : ["B", "C", "D"]);
       if (has(m, "asOfDate") && !realDate(m.asOfDate)) issues.add("/metadata/asOfDate", "Use a real date in YYYY-MM-DD format.");
@@ -400,5 +404,5 @@
 
   return Object.freeze({ validate, realDate, decodeUTF8, install, APPLICABILITY,
     PROFILES: Object.freeze(PROFILES), RULE_IDS: Object.freeze(RULE_IDS), CSV_HEADER: Object.freeze(CSV_HEADER),
-    SCHEMA_VERSION, RULES_VERSION, MAX_BYTES, MAX_ERRORS });
+    SCHEMA_VERSION, RULES_VERSION, RULES_VERSIONS, MAX_BYTES, MAX_ERRORS });
 });

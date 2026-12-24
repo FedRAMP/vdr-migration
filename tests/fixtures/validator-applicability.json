@@ -3,6 +3,23 @@
   "commit": "64fa769510416fa75fd00a4689466094265b8083",
   "retrievedAt": "2026-11-08",
   "source": "FedRAMP MCP get_rule; imported snapshot last synchronized 2026-11-06",
+  "compatibleRevisions": [
+    {
+      "rulesVersion": "CR26.v33",
+      "commit": "43e916b3ad2c2a82b1bc682df894ec10de25f195",
+      "source": "FedRAMP/rules tag CR26.v33, fedramp-consolidated-rules.json",
+      "lastUpdated": "2026-12-03",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "rulesVersion": "CR26.v34",
+      "commit": "082eccacc2f4219225fa432d64a15183c25e9369",
+      "source": "FedRAMP/rules branch pwx-1206, fedramp-consolidated-rules.json (pre-release snapshot)",
+      "lastUpdated": "2027-01-05",
+      "checkedAt": "2026-12-24"
+    }
+  ],
+  "comparison": "Both revisions passed their matching JSON schemas. The provider rule IDs and paths under FRR.VDR and FRR.VER match the 37 records below. Resolving provider scope, framework, subset applicability and class overrides gave the same force or exclusion for every supported profile. This comparison does not cover Class A or assert identical statements.",
   "profiles": [
     "Rev5/B",
     "Rev5/C",

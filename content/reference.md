@@ -1,8 +1,14 @@
+---
+description: "Look up the 37 provider rules in the VDR/VER Mini-SDR and see which ones apply to each supported certification type and class."
+---
+
 # Reference List of Applicable Rules
 
 Include a response for every rule below in your Mini-SDR. Use the force for your offering's framework and class; explain when a rule does not apply. Put any required Corrective Action Plan in that rule's response.
 
-These tables use rules version `2026.11.02.01` and cover the report's Rev5 Class B/C/D and 20x Class B/C profiles. Class-specific rules remain included even when their force is the same across these classes. Consult the linked rules for their full statements and applicability.
+The three [supported rules versions](schemas.md) (`2026.11.02.01`, `CR26.v33`, and `CR26.v34`) share the same 37 provider rule IDs and the same force for each supported profile. These tables cover Rev5 Classes B, C, and D and 20x Classes B and C. Consult the rule text for the version you used.
+
+For current requirements, check the [provider JSON for your certification type and class](https://www.fedramp.gov/2026/sources/rules/). The `CR26.v33` release excludes VER from the 20x Class A profile. Class A is outside the scope of these tables and the Mini-SDR.
 
 !!! danger "This list is supplied for reference only!"
 
